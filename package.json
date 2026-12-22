@@ -4,9 +4,9 @@
     "@babel/core": "^7.29.6",
     "@babel/preset-env": "^7.28.3",
     "@babel/preset-typescript": "^7.27.1",
-    "@jest/globals": "^29.7.0",
-    "babel-jest": "^29.7.0",
-    "jest": "^29.7.0",
+    "@jest/globals": "^30.0.0",
+    "babel-jest": "^30.0.0",
+    "jest": "^30.0.0",
     "ts-jest": "^29.4.1",
     "ts-node": "^10.9.2"
   },
@@ -14,7 +14,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "jest-environment-jsdom": "^29.7.0",
+    "jest-environment-jsdom": "^30.0.0",
     "punycode": "^2.3.1"
   }
 }
