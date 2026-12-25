@@ -1,5 +1,8 @@
 ---
 title: How C programs use memory
+summary: Where a C variable lives, who cleans it up, and how that leads to arrays, linked lists and Big O.
+image: /images/covers/concepts-bigo-bigo.webp
+imageLight: /images/covers/concepts-bigo-bigo.light.webp
 id: datastructures
 aliases: []
 tags: []
@@ -7,266 +10,150 @@ area: ""
 project: ""
 ---
 
-### How does c program use memory when its compiled?
+Before any data structure, you need to know where a C program puts things. A variable can live in three places, and the difference is mostly about when it goes away.
 
-### 1. Static/Global
+## Three kinds of memory
 
-- Statically declared or Global variable use this memory.
-- Allocated when program starts & remain in existence until it terminates.
-- All function have access to this memory.
-- Static variables (scope is restricted to its definition)
+**Static and global.** The memory is allocated when the program starts and stays until it terminates. Every function can reach a global. A static variable inside a function lives just as long, but only that function can see it.
 
-### 2. Automatic: Stack Allocation
+**Automatic, on the stack.** These are the variables you declare inside a function. They're created when the function is called, and they're gone when it returns.
 
-- These variables are declared within a functions.
-- Created when the function is called.
-- The lifetime is limeted to the function execution.
+**Dynamic, on the heap.** You ask for this memory and you release it. A pointer holds its address. It exists until you free it, and if you forget, it stays.
 
-### 3. [Dynamic Memory](./C pointers.md)
+|           | Scope                                      | Lifetime                    |
+| --------- | ------------------------------------------ | --------------------------- |
+| Global    | The entire file, or more with `extern`     | Lifetime of the application |
+| Static    | The function it's declared in              | Lifetime of the application |
+| Automatic | The block it's declared in                 | Until the function returns  |
+| Dynamic   | Wherever there's a pointer to that memory  | Until the memory is freed   |
 
-- Memory allocated on the heap and can be released as necessary.
-- A pointer reference the allocated memory.
-- Exists until its released
+## Main memory
 
-|         | scope                                                 | lifetime                |
-| ------- | ----------------------------------------------------- | ----------------------- |
-| Global  | The entire file                                       | lifetime of application |
-| Static  | The function is declared within                       | lifetime of application |
-| Dynamic | Determined by the pointers that reference that memory | Until memory is freed   |
+Memory is divided into bytes, and every byte has its own address. The addresses are linear. They start at 0 and count up.
 
-## Memory allocations Objectives
+To keep the numbers small I pretend main memory is one 64 KB segment, that an `int` takes 2 bytes, and that a `float` takes 4. Your laptop has gigabytes and its `int` is almost certainly 4 bytes. The picture is the same.
 
-### 1. [About main memory](./computermemory.md)
+A program divides that segment into sections: code, stack and heap.
 
-- Memory is divided into bytes.
-- Every byte have its address.
-- Address a linear. In numbers -> it could start 0 incrementing.
-
--Assumption main memory -> 64kb
-
-- The ram can be 8Gb - the whole memory is not used in full.
-- The ram is divided into segments of 64kb.
-
-### How does program use memory?
-
-- The 64kb is divided into sections
-
-  - Code section, Stack & Heap
-
-  - Assumption 1: int -> 2bytes
-  - Assumption 2: float takes -> 4bytes
+## What the stack does
 
 ```c
-void main() {
-    int x; // 2 bytes
-    float y; // 4 bytes
-
-    fun();
+void fun2() {
+    int x;
+    int y;
 }
 
-void fun () {
+void fun() {
     int x;
     int y;
 
     fun2();
 }
 
-void fun2 () {
-    int x;
-    int y;
-}
+int main() {
+    int x;   // 2 bytes
+    float y; // 4 bytes
 
+    fun();
+    return 0;
+}
 ```
 
-- The steps taken.
+The code goes into the code section and the CPU starts executing it. Then the stack goes to work:
 
-  1. The code files is loaded in the code-sections.
-  2. The CPU will start executing the program.
-  3. The program will start utilizing stack & heap
+1. `main` gets a stack frame, with its `x` and `y` inside.
+2. `main` calls `fun`. A frame for `fun` goes on top.
+3. `fun` calls `fun2`. Another frame goes on top of that.
+4. `fun2` returns and its frame is deleted. Control goes back to `fun`.
+5. `fun` returns and its frame is deleted. Control goes back to `main`.
 
-- Stack & heap. Size allocations is dependent on the compiler
+There are three variables called `x` here, and they never collide. Each one lives in its own frame. The compiler works out how big each frame is.
 
-- Functions are create a stack frame (static allocation)
-  - Main stack frame is created : int x , float y are allocated inside
-  - Fun Function function stack frame is initialized.
-  - Fun 2 stack frame is created.
-  - Controls goes back to Fun functions, Activation of Fun 2 are deleted.
-  - Controls goes back to main functions, Fun function activation is deleted.
+The heap doesn't clean up after itself like that. You get to it through a pointer, and nothing comes off until you say so.
 
-### [Dynamic Allocations](./dynamicallocations.md)
+## Physical and logical data structures
 
-- This is heap allocation.
-- Require use of pointers (address variables)
+A physical data structure stores the data in memory. There are two:
 
-### Types of data structures
+1. An [array](../../datastructures/array/array.md) is one block. It can live on the stack or on the heap.
+2. A linked list is a collection of nodes, usually on the heap. Each node stores a reference to the next one, or `NULL`.
 
-#### 1. Physical
+A logical data structure is about the discipline you use to access the data. Stacks, queues, trees, graphs and hash tables are all logical, and you build each one out of arrays, linked lists or both.
 
-- meant for storing the data in the memory
+## What is an abstract data type?
 
-> 1. [Array](../ds/Array/array.md)
+An abstract data type (ADT) is two things: how the data is represented, and which operations you can do on it.
 
-- Arrays can be created in the heap & also in stack
--
+An integer is one already. In my 2-byte world the representation is 16 bits, with one bit telling you the sign. The operations are `+`, `-`, `*`, `/`, `%`, `++` and `--`. You use them all day without thinking about the bits. That's the abstract part. The implementation is hidden.
 
-> 2. [Linked List](../ds/linkedlist/linkedlist.md)
+With OOP we can create our own. Take a list:
 
-- elements(nodes) stores reference to the next element or NULL.
-- collections of notes are created in the heap.
+```
+list  -> 8, 3, 4, 6, 40, 20
+index -> 0, 1, 2, 3, 4,  5
+```
 
-#### 1. Logical DSA
+It needs space for the elements (an array or a linked list), a capacity and a size. Then it needs operations:
 
-- Implemented using the physical data structures.
-- The discipline used to access the data
-- how you access and utilize the data -> logical data structures.
+- `add(x)` puts `x` at the end.
+- `add(index, x)` puts it in the middle. An array has to shift everything after it.
+- `remove(index)` has to shift too, the other way.
+- `search(key)` finds it.
 
-1. [Stack](../ds/logical_dsa/stack/stack.md)
-2. [Heap](../ds/logical_dsa/heap/heap.md)
-3. [Trees](../ds/logical_dsa/trees/trees.md)
-4. [Graph](../ds/logical_dsa/graph/graph.md)
-5. [HashTables](../ds/logical_dsa/hashtables/hashtables.md)
+Whoever uses the list never sees the shifting. They do pay for it, which is where Big O comes in.
 
-### what is an abstract datatype? (ADT)
+## Big O, the short version
 
-- Representation of data
-- Operations of data.
+Good code is readable and it scales. Readable you can judge by looking. For scaling, a timer gives you an idea, but it depends on the laptop you ran it on. Big O asks how the number of operations grows as the number of inputs grows.
 
-- Example of Integer data type.
+From best to worst:
 
-  - Representation: Assumptions: takes 2bytes
-  - 2bytes -> 16bits
-    - 1 bits is reserved for sign
-    - Other bits -> data integers
-  - Operations allowed
-    - +, -, \* , / , %, ++ --
+| Big O      | Name        | Where you see it                                        |
+| ---------- | ----------- | ------------------------------------------------------- |
+| O(1)       | Constant    | No loop over the input                                  |
+| O(log n)   | Logarithmic | Searching sorted data, like binary search               |
+| O(n)       | Linear      | One loop through `n` items                              |
+| O(n log n) | Log linear  | Efficient sorting                                       |
+| O(n²)      | Quadratic   | Two nested loops, comparing every element to every other |
+| O(2ⁿ)      | Exponential | Recursion that branches twice at every step             |
+| O(n!)      | Factorial   | Every ordering of the elements                          |
 
-- Abstract: Means hiding the implementation
-
-  - The binary implementation is hidden.
-
-- Using OOP we can create abstract datatype
-
-> Example of a list.
-> list -> 8, 3, 4, 6 , 40 ,20
-> index -> 0 1, 2, 3, 4, 5
-
-### Requirements
-
-1. We need space for storing elements: either -> Array or Linked List
-2. Some capacity
-3. Size
-
-> some operations on list
-
-1. add(x) / append(x)
-2. remove(index) // We need to shift for array.
-3. search(key)
-4. add(index, element) // we need to shift for array representation
-
-### Recommendations: Navigations
-
-1. [Next: Time and Space Complexity](1_time_n_spacecomplexity.md)
-
-## Big O
-
-- This gives the idea of good a solution was solved.
-- Number of operations vs elements. How does the number of operation affected by
-  increase in the number of inputs.
-
-## What is good code?
-
-1. Readable
-2. Scalable
-
-## Time Complexity: How to you measure fast
-
-What is the best way to measure to the efficiency? Of code and how scalable code
-is with the number of inputs.
-
-1. Using Time? It can give an idea but this is very dependent on the laptop it
-   was tested on.
-2. Big O: This is the language we use to figure out how efficient our code is.
-
-### Scales of Big O
-
-1. O(1) Constant- no loops. Excellent
+Swapping two numbers is O(1):
 
 ```c
 void swap(int *x, int *y) {
-  int temp;  // time -> 0
-  temp = *x; // time -> 1
-  *x = *y;   // time -> 1
-  *y = temp; // time -> 1
-  //     total f(n)  -> 3n
-  //   drop contant -> O(1)
+  int temp;
+  temp = *x; // 1
+  *x = *y;   // 1
+  *y = temp; // 1
+  // f(n) = 3, drop the constant, O(1)
 }
 ```
 
-2. O(log N) Logarithmic- usually searching algorithms have log n if they are sorted (Binary Search)
-3. O(n) Linear time- for loops, while loops through n items
-
-```js
-function compressBoxes(boxes) {
-    boxes.forEach(box => ...)
-}
-
-```
-
-- C example
+Two nested loops are O(n²):
 
 ```c
-void Add(int n) {
+void add(int n) {
   int i, j;
 
-  for (i = 0; i < n; i++) {   // time n+1
-    for (j = 0; j < n; i++) { // time (n)n+1
+  for (i = 0; i < n; i++) {   // checked n + 1 times
+    for (j = 0; j < n; j++) { // checked n(n + 1) times
       // do something
     }
   }
-  // time = (n)(n+1) -> n2 + 1
-  // time -> O(n2)
-  // return 0s;
+  // the inner check runs n(n + 1) = n² + n times, O(n²)
 }
-
-
 ```
 
-4. O(n log(n)) Log Linear- usually sorting operations
-5. O(n^2) Quadratic- every element in a collection needs to be compared to ever other element. Two nested loops
-6. O(2^n) Exponential- recursive algorithms that solves a problem of size N
-7. O(n!) Factorial- you are adding a loop for every element
+What costs time is operations, comparisons, looping and calls to other functions. What costs space is variables, data structures, function calls and allocations.
 
-#### Note
+## Four rules
 
-Iterating through half a collection is still O(n)
-Two separate collections: O(a \* b)
+1. Take the worst case.
+2. Remove the constants. Iterating through half a collection is still O(n).
+3. Different inputs get different variables. Loop over `a` and then over `b`, and it's O(a + b). Nest them and it's O(a \* b).
+4. Drop the non-dominant terms. O(n² + n) is O(n²).
 
-### What can cause time in a function
+The [Big O cheat sheet](https://www.bigocheatsheet.com/) has the costs for each data structure. The longer version of this section starts at [Big O, the idea](./bigO_introduction.md).
 
-- Operations (+,-,\*,/)
-- Comparisons (<,>,==)
-- Looping (for, while)
-- Outside function call (functions())
-
-## Rules
-
-1. Rule 1: Always the worst case.
-2. Rule 2: Remove constants
-3. Rule 3: Different inputs should have different variables, 0(A+B) A and
-   B arrays nested would be 0(a*b), + for steps in order* for nested steps
-4. Rule 4: Drop non-dominant term
-
-### What causes space complexity?
-
-1. Variables
-2. Data structures
-3. Function calls
-4. Allocations
-
-## Big O links
-
-1. <https://www.bigocheatsheet.com/>
-
-### Recommendations: Navigations
-
-1. [Next: Recursion](recursion.md)
+Next: [recursion](../../algorithms/recursion/recursion.md)

@@ -1,61 +1,53 @@
-[BigO](../../links/bigO.md)
-[Prev Read](./bigO_introduction.md)
+---
+title: Big O and time complexity
+summary: Big O is fuzzy counting made formal. What the common curves look like, and the rules I use to simplify them.
+image: /images/covers/concepts-bigo-bigo-notation-timecomplexity.webp
+imageLight: /images/covers/concepts-bigo-bigo-notation-timecomplexity.light.webp
+---
 
-# Big O
+Previous: [Big O, the idea](./bigO_introduction.md)
 
-Big O notation is way of formalizing fuzzy counting.
+Counting every operation in a function is slow, and nobody needs the exact number. Big O is a way of formalizing fuzzy counting. It lets us say how the runtime of an algorithm grows as the input grows.
 
-It allows us to talk formally about how the runtime of alorithm grows as the
-input grows
+In these notes I use it for the worst case.
 
-BigO focus on the worst case scenarios
+## How the curves compare
 
-## Notation vs Comparisons
+This is roughly how much work each one does as `n` goes from 1 to 5:
 
-n =     1   2    3    4    5   
+| n        | 1   | 2   | 3   | 4   | 5   |
+| -------- | --- | --- | --- | --- | --- |
+| O(1)     | 1   | 1   | 1   | 1   | 1   |
+| O(log n) | 0   | 1   | 1.6 | 2   | 2.3 |
+| O(n)     | 1   | 2   | 3   | 4   | 5   |
+| O(n²)    | 1   | 4   | 9   | 16  | 25  |
+| O(2ⁿ)    | 2   | 4   | 8   | 16  | 32  |
 
-O(1):   ●    ●    ●    ●    ●  
-O(log): ●    ●●   ●●   ●●●  ●●● 
-O(n):   ●    ●●   ●●●  ●●●● ●●●●●
-O(n²):  ●    ●●●  ●●●●●  ●●●●●●●●
+O(1) stays flat. O(log n) grows very slowly. O(n) grows in step with the input. O(n²) and O(2ⁿ) blow up. At `n = 20`, O(n²) is 400 and O(2ⁿ) is over a million.
 
-## 🔍 Visual Metaphor
-
-Each "thread" shows how much work increases as n increases.
-
-O(1) stays flat.
-
-O(log n) grows very slowly.
-
-O(n) grows proportionally.
-
-O(n²) and O(2ⁿ) blow up fast — like exploding threads.
-
-## Examples
-
-## Big O(1)
+## O(1)
 
 ```js
 function addUpTo(n) {
-    return n * (n + 1) / 2; // 1 multiplication 1 addition 1 division
+  return (n * (n + 1)) / 2; // 1 multiplication, 1 addition, 1 division
 }
-
-//total operations: 3
 ```
 
-## Big 0(n)
+Three operations, whatever `n` is.
+
+## O(n)
 
 ```js
 function addUpTo(n) {
-    let total = 0;      //1 assignment 
-    for (let i =1; i<=n; i++) { //1 assignment, n 
-        total +=i;              // n addition n assignments 2n
-    }
-    return total;
+  let total = 0;
+  for (let i = 1; i <= n; i++) {
+    total += i;
+  }
+  return total;
 }
-
 ```
-Similary two loops is 0(n)
+
+Two loops, one after the other, are also O(n):
 
 ```js
 function countUpAndDown(n) {
@@ -69,9 +61,13 @@ function countUpAndDown(n) {
     console.log(i);
   }
 }
-
 ```
-## O(n²) Nested Loops 
+
+That's about 2n steps, and the 2 gets dropped.
+
+## O(n²)
+
+Put one loop inside the other and it changes. For every `i`, the inner loop runs all the way through again.
 
 ```js
 function printAllPairs(n) {
@@ -81,34 +77,33 @@ function printAllPairs(n) {
     }
   }
 }
-
 ```
-## Simpflify big o notations rules
 
-1. Constants do not matter
-    O(2n) => 0(n)
-    O(500) => 0(1)
+## Simplifying
 
-2. Smaller Terms don't matter.
-    O(13n²) => O(n²)
-    O(1000n + 50) => O(n)
-    O(n² + 5n + 1000) => O(n²)
+Constants don't matter:
 
-## Big O Shorthands
+- O(2n) becomes O(n)
+- O(500) becomes O(1)
+- O(13n²) becomes O(n²)
 
-- Analyzing complexity with big 0 things get complicated
+Smaller terms don't matter either:
 
-1. Arithemetic operation are constant
-2. Variable assignment is constant
-3. Accessing elements in array or object using index or key is constant runtime
-4. In loop, the complexity is the length of loop multiplied by what happens
-   inside the loop.
+- O(1000n + 50) becomes O(n)
+- O(n² + 5n + 1000) becomes O(n²)
 
-### Some examples that might confuse.
+## Shorthands
 
-- Always ask the question of what happens when n increases.
+Working it out line by line gets complicated. Four shorthands cover most of it:
 
-complexity is: 0(1) -> even with the loop
+1. Arithmetic is constant.
+2. Assigning a variable is constant.
+3. Reading an array element by index, or an object property by key, is constant.
+4. A loop costs its length times whatever happens inside it.
+
+## The one that catches people
+
+There's a loop here, so it looks like O(n):
 
 ```js
 function logAtMost5(n) {
@@ -117,7 +112,12 @@ function logAtMost5(n) {
     console.log(i);
   }
 }
-
 ```
 
-[NextRead](./bigo_notation_spacecomplexity.md)
+It's O(1). The loop never runs more than five times. Always ask what happens when `n` gets bigger, and here the answer is nothing.
+
+## What it won't tell you
+
+Dropping constants hides them. Two O(n) functions can be far apart on a real machine, and for a small input an O(n²) one can win. When two solutions have the same Big O, go back to the timer.
+
+Next: [space complexity](./bigo_notation_spacecomplexity.md)

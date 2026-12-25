@@ -1,117 +1,94 @@
 ---
-title: Big O — the idea
+title: Big O, the idea
+summary: Two functions give the same answer. Counting their operations tells you which one to keep, and a stopwatch doesn't.
+image: /images/covers/concepts-bigo-bigo-introduction.webp
+imageLight: /images/covers/concepts-bigo-bigo-introduction.light.webp
 ---
 
-<!--toc:start-->
-- [What's the idea here?](#whats-the-idea-here)
-- [Example](#example)
-- [Who cares?](#who-cares)
-  - [Lets compare some functions](#lets-compare-some-functions)
-- [Faster](#faster)
-  - [Timing Function](#timing-function)
-    - [Problem with Time](#problem-with-time)
-  - [Count number of simple operations](#count-number-of-simple-operations)
-<!--toc:end-->
+Say we have more than one implementation of the same function. How do we know which one is best? That's what Big O is about.
 
-[bigO](../../links/bigO.md)
+Take this one:
 
-## What's the idea here?
+> Write a function that accepts a string and returns a reversed copy.
 
-Imagine we have multiple implementation of the same functions
-
-How do we know what best? that what bigO is about.
-
-## Example
-
-> Write a function that accepts a string input and returns a reversed copy?
-
-You can have more than 10 implementation of the problem.
-
-Can we have a numeric representation of best solutions.
+You can write that ten different ways. I want a number I can put next to each one, so I can compare them.
 
 ## Who cares?
 
-1. The level of care depends on the need.
-   - less important: this could be interview.
-   - this could be optimizations.
-   
-2. it's important to have a precise vocabulary to talk about how our code performs.
-3. Useful for discussing trade-offs between different approaches.
-4. When your code slows down or crashes, identifying parts of the code that are
-   inefficent can help us find pain points in our applications.
+Sometimes nobody. If the input is tiny and the code runs once, pick the readable one and move on. It starts to matter in an interview, or when you're optimizing something real.
 
-### Lets compare some functions
+It helps in three places:
 
-> suppose we want to write a function that calculates the sum of all numbers
-> from 1 up to (and including) some number n.
+1. You get exact words for how your code performs.
+2. You can talk about the trade-offs between two approaches.
+3. When your code slows down or crashes, you can find the part that's inefficient.
 
-Solution 1
+## Two ways to add up to n
+
+Suppose we want a function that adds every number from 1 up to and including `n`.
+
+Solution 1 loops:
 
 ```js
 function addUpTo(n) {
-    let total = 0;      //accumulator
-    for (let i =1; i<=1; i++) {
-        total +=i;
-    }
-    return total;
+  let total = 0; // accumulator
+  for (let i = 1; i <= n; i++) {
+    total += i;
+  }
+  return total;
 }
 ```
 
-
-Solution 2
-
-```js
-funtion addUpTo(n) {
-    return n* (n+1) / 2
-}
-
-```
-- This are two solutions but which is better?
-   - is better faster? Less memory-intensive? more readable?
-
-## Faster
-
-### Timing Function
-
-- Simplest way to test is to use timing functions
-    Solution1: 1.25s
-    Solution2: 0.002s
-   
-   - But this varies
-
-#### Problem with Time
-
-- Different machine will record different times.
-- The same machine will record different times.
-- For fast algorithms, speed measurements may not be precise enough.
-
-### Count number of simple operations
-
-- Rather that counting seconds, which are so variable.
-- We count the `number of simple` operations that computer has to perform.
-
+Solution 2 uses the formula:
 
 ```js
 function addUpTo(n) {
-    return n * (n + 1) / 2; // 1 multiplication 1 addition 1 division
+  return (n * (n + 1)) / 2;
 }
 ```
-- Total number of operations are; 3
+
+Which is better? First you have to say what better means. Faster? Less memory? More readable?
+
+## Timing it
+
+The simplest test for faster is a timer. My notes have 1.25s for solution 1 and 0.002s for solution 2.
+
+That looks settled, but the numbers move:
+
+- A different machine records a different time.
+- The same machine records a different time on the next run.
+- For a fast algorithm, the timer may not be precise enough to tell two solutions apart.
+
+So a timer tells you which one won that run, on that laptop. I want something that holds on any laptop.
+
+## Counting operations
+
+Seconds vary too much. The number of simple operations the computer performs doesn't, so count those.
+
+The formula does three:
 
 ```js
 function addUpTo(n) {
-    let total = 0;      //1 assignment 
-    for (let i =1; i<=n; i++) { //1 assignment, n 
-        total +=i;              // n addition n assignments 2n
-    }
-    return total;
+  return (n * (n + 1)) / 2; // 1 multiplication, 1 addition, 1 division
 }
 ```
-- Counting all operation can be hard!
-   - it does not mater. We focus on the big picture.
-   - we are looking at the tread
-   
-- When n grow larger the number of comparison grows
 
+It's three when `n` is 10. It's still three when `n` is a million.
 
-[Next Read](./bigo_notation_timecomplexity.md)
+The loop is different:
+
+```js
+function addUpTo(n) {
+  let total = 0; // 1 assignment
+  for (let i = 1; i <= n; i++) { // 1 assignment, n + 1 comparisons, n increments
+    total += i; // n additions, n assignments
+  }
+  return total;
+}
+```
+
+Counting every operation gets hard, and people will argue about whether `i++` is one or two. It doesn't matter. We're looking at the trend: when `n` grows, the work in the loop grows with it, and the work in the formula doesn't.
+
+I'd ship the formula.
+
+Next: [time complexity](./bigo_notation_timecomplexity.md)
