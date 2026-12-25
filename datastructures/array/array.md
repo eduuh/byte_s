@@ -1,6 +1,7 @@
 ---
 title: Arrays in C++
 summary: Same type, side by side in memory, counted from 0. The rest follows from that.
+image: /images/covers/datastructures-array-array.webp
 id: array
 aliases: []
 tags: []

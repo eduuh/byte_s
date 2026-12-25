@@ -1,6 +1,7 @@
 ---
 title: Recursion
 summary: A function that calls itself, the condition that stops it, and what it costs on the stack.
+image: /images/covers/algorithms-recursion-recursion.webp
 id: recursion
 aliases: []
 tags: []
