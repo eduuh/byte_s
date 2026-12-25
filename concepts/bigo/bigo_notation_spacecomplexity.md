@@ -2,6 +2,7 @@
 title: Space complexity
 summary: The same Big O notation, counting memory instead of steps.
 image: /images/covers/concepts-bigo-bigo-notation-spacecomplexity.webp
+imageLight: /images/covers/concepts-bigo-bigo-notation-spacecomplexity.light.webp
 ---
 
 Previous: [time complexity](./bigo_notation_timecomplexity.md)

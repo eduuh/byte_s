@@ -2,6 +2,7 @@
 title: Big O, the idea
 summary: Two functions give the same answer. Counting their operations tells you which one to keep, and a stopwatch doesn't.
 image: /images/covers/concepts-bigo-bigo-introduction.webp
+imageLight: /images/covers/concepts-bigo-bigo-introduction.light.webp
 ---
 
 Say we have more than one implementation of the same function. How do we know which one is best? That's what Big O is about.

@@ -1,6 +1,7 @@
 ---
 title: Logarithms for Big O
 summary: How many times can you halve it before you reach 1? That count is the log in O(log n).
+image: /images/covers/concepts-bigo-bigo-logarithms.webp
 ---
 
 Previous: [space complexity](./bigo_notation_spacecomplexity.md)

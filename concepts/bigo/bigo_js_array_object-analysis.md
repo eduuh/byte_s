@@ -2,6 +2,7 @@
 title: Big O of JavaScript objects and arrays
 summary: What insertion, removal, searching and access cost on each, and why the front of an array is the expensive end.
 image: /images/covers/concepts-bigo-bigo-js-array-object-analysis.webp
+imageLight: /images/covers/concepts-bigo-bigo-js-array-object-analysis.light.webp
 ---
 
 Objects and arrays both hold a pile of values. The order is what you pay for.

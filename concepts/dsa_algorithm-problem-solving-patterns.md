@@ -2,6 +2,7 @@
 title: Solving new problems
 summary: Five steps for a problem I haven't seen before, worked on a character counter.
 image: /images/covers/concepts-dsa-algorithm-problem-solving-patterns.webp
+imageLight: /images/covers/concepts-dsa-algorithm-problem-solving-patterns.light.webp
 ---
 
 An algorithm is a process, or a set of steps, to accomplish a certain task. Almost everything you do in programming involves one.

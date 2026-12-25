@@ -2,6 +2,7 @@
 title: How C programs use memory
 summary: Where a C variable lives, who cleans it up, and how that leads to arrays, linked lists and Big O.
 image: /images/covers/concepts-bigo-bigo.webp
+imageLight: /images/covers/concepts-bigo-bigo.light.webp
 id: datastructures
 aliases: []
 tags: []
