@@ -1,112 +1,120 @@
-# Solving new problems
+---
+title: Solving new problems
+summary: Five steps for a problem I haven't seen before, worked on a character counter.
+---
 
-- Algorithm: A proces or set of steps to accomplish a certain task.
+An algorithm is a process, or a set of steps, to accomplish a certain task. Almost everything you do in programming involves one.
 
-Almost everything that you do in programming involves some kind of Algorithm!
-It's the foundation of being a succesful problem solving and developer.
+The hard part is a problem I haven't seen before. There are five steps, and three of them happen before I write any code:
 
-## Problem Solving
+1. Understand the problem.
+2. Explore concrete examples.
+3. Break it down.
+4. Solve it, or solve a simpler one.
+5. Look back and refactor.
 
-1. Understand the problem
-   - deliverate questions:
-      1. Can I restate the problem in my own words? 
-      2. What are the inputs that go into the problem
-      3. What are the outpuss and should come from the solution.
-      4. Can the outputs be determined from the inputes?
-      5. How should I lable the impotant pieces of data that are part of the
-         problem?.
+## 1. Understand the problem
 
-2. Explore concrete examples
- 
-   - Coming up with example can help you understand the problem better.
-   - Examples also provides sanity checks that you eventual solution works how
-   it should.
+I ask myself five questions:
 
-3. Break it Down
+1. Can I restate the problem in my own words?
+2. What are the inputs?
+3. What should come out?
+4. Can I work out the outputs from the inputs? Do I have enough information?
+5. How should I label the important pieces of data?
 
-   - Write some comments of steps you need to take.
-   - This forces you to think about the code you'll write before you write it,
-   and helps you catch any lingering conceptual issues or misunderstandings
-   before you dive in and have to worry about details (e.g language syntax) as
-   well.
+It sounds like too much for a small problem. Try it on one anyway:
 
-4. Solve/simplify
-5. Look back and Refactor
+> Write a function that takes two numbers and returns their sum.
 
-    - can you check the result?
-    - can you derive the result differently?
-    - can you undestand the solution at a glance
-    - can you use the results or method for some other problem
-    - Can you improve the performance of your solution?
-    - Can you think of the other ways to refactor?
-    - How have other people solved this problem?
+1. "Implement addition."
+2. Two numbers. Are they integers, or floats too? Could they be too large for the number type?
+3. A number. Or does somebody want a string back?
+4. Usually. What happens if only one number is passed?
+5. `num1`, `num2` and `sum`.
 
-### Example: Undestand the problem
+One line of code. It still had plenty to ask about.
 
-Write a function which takes two numbers and return their sum
+## 2. Explore examples
 
-1. Can I restate the problem in my own words? 
-    - "implement additions"
+Examples help you understand the problem. Later they're your sanity check that the solution works how it should.
 
-2. What are the inputs that go into the problem?
-    - are working with two inputs?
-    - are we working with many number?
-    - are they super large numbers?
+Start simple. Then try something more complex, then empty input, and then the invalid input that somebody will pass in sooner or later whether you planned for it or not.
 
-3. What are the outpuss and should come from the solution.
-    - should it be a float string?
+Here's the problem for the rest of this note:
 
-4. Can the outputs be determined from the inputes?
-    - what happens if we do not have all number passed?
+> Write a function that takes a string and returns the count of each character in it.
 
-5. How should I lable the impotant pieces of data that are part of the
- problem?.
+- `"Edwin"` should give `{ e: 1, d: 1, w: 1, i: 1, n: 1 }`. So does case matter? I'll say no.
+- `"My phone number is 18877"` raises two more. Do we count numbers? Do we count spaces?
+- `""` needs an answer too. An empty object, or an error?
 
+Three examples, four decisions. The question didn't mention any of them.
 
-### Example: Explorer simple examples
+## 3. Break it down
 
-1. Start with simple examples
-2. Progress to more complex examples
-3. Explore Examples with empty inputs
-4. Explore examples with invalid inputs
-
-### Write a function which takes in a string and returns counts of each
-charactor in the string
-
-- input: "Edwin"  output: 5 // charCount("Edwin") // {e: 1, d: 1, w: 1, n:1}
-
-- input: "my phone number is 18877"
-   - should we include numbers?
-   - should we include spaces
-
-- input: "My phone number is 18877"
-    - should we ignore case?
-
-- input: ""
-   - how to handle empty string?
-
-### Example Steps
+Write the steps as comments before you write the code:
 
 ```js
 function charCount(str) {
-    // make object to return at end
-    // loop over string, for each charactor...
-        //if the char is number/letter is a key in object , add one to count
-        //if the char is number/letter not in object, add it and set value to 1
-        //if character is something else (space, period, etc.) don't do anything
-    // return an object 
+  // make an object to return at the end
+  // loop over the string, for each character...
+  //   if it's a letter or number and already a key, add one to its count
+  //   if it's a letter or number and not a key, add it with a count of 1
+  //   if it's something else (space, period, etc.) don't do anything
+  // return the object
 }
 ```
 
+This forces you to think about the code before you write it, and it catches the misunderstandings while you don't have to worry about syntax as well.
 
-### Solve/Simplify
+## 4. Solve it, or simplify
 
-- Solve the problem
-- If you can't solve - Simplify. Ignore the part that giving you the hard time.
-   - go for it.
+If you can solve it, solve it. If you can't, solve a simpler one:
 
+1. Find the core difficulty in what you're trying to do.
+2. Ignore it for now.
+3. Write the simplified solution.
+4. Bring the difficulty back in.
 
-- Find the core difficulty in what you're trying to do.
-- Temporarily ignore that difficulty.
-- Write a simplified solution.
-- Then incorporate that difficulty back in.
+For `charCount` I'd ignore case and punctuation first, and count everything:
+
+```js
+function charCount(str) {
+  const result = {};
+  for (const char of str) {
+    result[char] = (result[char] || 0) + 1;
+  }
+  return result;
+}
+```
+
+That works, and it's wrong. `"Edwin"` comes back with a capital `E`. Now the difficulty goes back in:
+
+```js
+function charCount(str) {
+  const result = {};
+  for (const char of str.toLowerCase()) {
+    if (/[a-z0-9]/.test(char)) {
+      result[char] = (result[char] || 0) + 1;
+    }
+  }
+  return result;
+}
+```
+
+## 5. Look back and refactor
+
+It's tempting to stop when it works. These are the questions I ask first:
+
+- Can I check the result?
+- Can I get to the result differently?
+- Can I understand the solution at a glance?
+- Can I use the result or the method for some other problem?
+- Can I improve the performance?
+- Can I think of other ways to refactor?
+- How have other people solved it?
+
+On `charCount`, the regex is the part I'd question. It only knows English letters, so the `é` in `"café"` is thrown away. Whether that's a bug goes back to step 1.
+
+The steps come from George Polya's book, How to Solve It.

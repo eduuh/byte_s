@@ -1,53 +1,65 @@
-# Objects
+---
+title: Big O of JavaScript objects and arrays
+summary: What insertion, removal, searching and access cost on each, and why the front of an array is the expensive end.
+---
 
-## When to use Object
+Objects and arrays both hold a pile of values. The order is what you pay for.
 
-- When yu don't need ordering
-- When you need fast access / insertion and removal.
+## Objects
 
-## Big O of Objects
-
-- Insertion - 0(1)
-- Removal - 0(1)
-- Searching - 0(N)
-- Accessing - 0(1)
+I use an object when I don't need ordering, and I do need fast access, insertion and removal.
 
 ```js
 let instructor = {
-    firstName: "kelly",
-    isInstructor: true,
-    favoriteNumber: [1,2,3,4]
-}
+  firstName: "Kelly",
+  isInstructor: true,
+  favoriteNumbers: [1, 2, 3, 4],
+};
 ```
-## Big O of Objects Methods
 
-- Object.keys - 0(n)
-- Object.values - 0(N)
-- Object.entries - 0(N)
-- hasOwnProperty - 0(1)
+| Operation | Big O |
+| --------- | ----- |
+| Insertion | O(1)  |
+| Removal   | O(1)  |
+| Access    | O(1)  |
+| Searching | O(n)  |
 
-# Arrays
+Searching means you know the value but not its key, so there's nothing to look up and you have to check them one by one until you find it. Slow.
 
-- Ordered lists but the order cames at a cost for some of the operations
-(insertion & removal)
-- access with index is 0(1) operation
+The methods follow from that:
 
-## Methods
+| Method           | Big O |
+| ---------------- | ----- |
+| `Object.keys`    | O(n)  |
+| `Object.values`  | O(n)  |
+| `Object.entries` | O(n)  |
+| `hasOwnProperty` | O(1)  |
 
-- Insertion (end) - push - 0(1)
-- Insertion (begining) & Removing form begining  - 0(n)
-   - we need re-index all other elements.
-- Searching - 0(N)
-- Accessing - 0(1)
+The first three visit every key. `hasOwnProperty` looks up one.
 
-### Array methods
+## Arrays
 
-- push - 0(1)
-- pop - 0(1)
-- shift - 0(N)
-- unshift - 0(N)
-- concat - 0(n)
-- slice - O(n)
-- splice - 0(n)
-- sort - 0(n)
-- forEach/map/filter/reduce/etc. - 0(n)
+Arrays are ordered, and the order comes at a cost for some of the operations.
+
+| Operation                         | Big O |
+| --------------------------------- | ----- |
+| Access by index                   | O(1)  |
+| Insertion or removal at the end   | O(1)  |
+| Insertion or removal at the start | O(n)  |
+| Searching                         | O(n)  |
+
+The start is the expensive end. Put something at index 0 and every other element needs a new index, whether the array holds ten things or ten million.
+
+That's the whole difference between `push` and `unshift`:
+
+| Method                                | Big O      |
+| ------------------------------------- | ---------- |
+| `push`, `pop`                         | O(1)       |
+| `shift`, `unshift`                    | O(n)       |
+| `concat`, `slice`, `splice`           | O(n)       |
+| `forEach`, `map`, `filter`, `reduce`  | O(n)       |
+| `sort`                                | O(n log n) |
+
+`sort` is the one to remember. It costs more than anything else in the table. The O(n) for `forEach` and friends also assumes the callback does constant work. Put an O(n) search inside a `map` and you've written O(n²).
+
+These are the textbook costs. A JavaScript engine can do better in some cases, and I wouldn't design around that.

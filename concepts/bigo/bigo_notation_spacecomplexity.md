@@ -1,31 +1,48 @@
-[BigO](/links/bigO.md)
-[PrevRead](./bigo_notation_timecomplexity.md)
+---
+title: Space complexity
+summary: The same Big O notation, counting memory instead of steps.
+---
 
-## Space Complexity
+Previous: [time complexity](./bigo_notation_timecomplexity.md)
 
-Using BigO notation to define how space used by algorithm changes with input n.
-We ignore space taken by the inputs
+Big O works for memory too. Here it says how the space an algorithm uses changes with the input `n`.
+
+I ignore the space the input itself takes. The array was there before my function ran. What I'm counting is what the function adds, and the full name for that is auxiliary space.
 
 ## Rules of thumb
 
-- Most Primitive (Boolean, Numbers, undefined, null) are constant space.
-- String require O(n) space where n is the string length
-- Reference types are also O(n) where n is lenght of array or number of keys for
-  object.
-  
+- Most primitives (booleans, numbers, `undefined`, `null`) take constant space.
+- A string takes O(n) space, where `n` is its length.
+- Reference types are O(n) too, where `n` is the length of the array or the number of keys in the object.
+
 ## Example
 
 ```js
 function addUpTo(n) {
-    let total = 0;        // 1 variable
-    for (let i =1; i<=n; i++) {  // second variable
-        total +=i;              
-    }
-    return total;
-}```
+  let total = 0; // first variable
+  for (let i = 1; i <= n; i++) { // second variable
+    total += i;
+  }
+  return total;
+}
+```
 
-- With increase in N, we should only even have 2 variables.
-- the space complexity is equalt to 0(1)
+Make `n` as big as you like. We still only have two variables, `total` and `i`, so this is O(1) space.
 
+It's O(n) time, though. The two are counted separately, and one doesn't predict the other.
 
+This one does grow:
 
+```js
+function double(numbers) {
+  const result = [];
+  for (const number of numbers) {
+    result.push(number * 2);
+  }
+  return result;
+}
+```
+
+Every number that goes in puts one more in `result`. That's O(n) space.
+
+Next: [logarithms](./bigo_logarithms.md)
