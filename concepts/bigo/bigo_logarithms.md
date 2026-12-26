@@ -33,6 +33,8 @@ console.log(Math.log10(1000)); // 3
 console.log(Math.log(1)); // 0, the natural log
 ```
 
+<!-- run -->
+
 Watch the last one. `Math.log` is base _e_, about 2.718, not base 10.
 
 In Big O you'll see a bare `log n` with no base. Changing the base only multiplies the result by a constant, and we drop constants.

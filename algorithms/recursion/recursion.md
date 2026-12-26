@@ -15,23 +15,23 @@ A recursive function is a function that calls itself. The part that's easy to ge
 Every recursion needs a base condition. That's the check that ends it. Leave it out and the function keeps calling itself until the stack runs out of room and the program crashes.
 
 ```c
-#include <stdio.h>
-
 void fun(int n) {
   if (n > 0) {
     printf("%d ", n);
     fun(n - 1);
   }
 }
-
-int main() {
-  int x = 3;
-  fun(x);
-  return 0;
-}
 ```
 
-It prints `3 2 1`. The base condition is `n > 0`. When `n` gets to 0 the `if` fails, nothing else is called, and it all unwinds.
+<!-- run
+#include <stdio.h>
+{{code}}
+int main() {
+  fun(3);
+}
+-->
+
+`fun(3)` prints `3 2 1`. The base condition is `n > 0`. When `n` gets to 0 the `if` fails, nothing else is called, and it all unwinds.
 
 The `n - 1` matters as much as the `if`. Each call has to move closer to the base condition.
 

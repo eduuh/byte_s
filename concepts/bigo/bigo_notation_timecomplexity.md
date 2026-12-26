@@ -33,6 +33,10 @@ function addUpTo(n) {
 }
 ```
 
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
+
 Three operations, whatever `n` is.
 
 ## O(n)
@@ -46,6 +50,10 @@ function addUpTo(n) {
   return total;
 }
 ```
+
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
 
 Two loops, one after the other, are also O(n):
 
@@ -63,6 +71,10 @@ function countUpAndDown(n) {
 }
 ```
 
+<!-- run
+countUpAndDown(5);
+-->
+
 That's about 2n steps, and the 2 gets dropped.
 
 ## O(n²)
@@ -78,6 +90,10 @@ function printAllPairs(n) {
   }
 }
 ```
+
+<!-- run
+printAllPairs(3);
+-->
 
 ## Simplifying
 
@@ -113,6 +129,13 @@ function logAtMost5(n) {
   }
 }
 ```
+
+<!-- run
+console.log('n = 3');
+logAtMost5(3);
+console.log('n = 1000');
+logAtMost5(1000);
+-->
 
 It's O(1). The loop never runs more than five times. Always ask what happens when `n` gets bigger, and here the answer is nothing.
 

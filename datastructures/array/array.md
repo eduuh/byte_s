@@ -21,15 +21,18 @@ address of a[i] = address of a[0] + i * sizeof(element)
 So `a[5]` costs the same as `a[5000]`. No walking.
 
 ```cpp
-#include <iostream>
+int a[4] = {2, 4, 6, 8};
 
-int main() {
-  int a[4] = {2, 4, 6, 8};
-
-  std::cout << a[2] << "\n";                 // 6
-  std::cout << sizeof(a) / sizeof(a[0]) << "\n"; // 4
-}
+std::cout << a[2] << "\n";                     // 6
+std::cout << sizeof(a) / sizeof(a[0]) << "\n"; // 4
 ```
+
+<!-- run
+#include <iostream>
+int main() {
+{{code}}
+}
+-->
 
 ## Things to watch
 

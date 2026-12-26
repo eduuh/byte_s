@@ -39,6 +39,10 @@ function addUpTo(n) {
 }
 ```
 
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
+
 Solution 2 uses the formula:
 
 ```js
@@ -46,6 +50,10 @@ function addUpTo(n) {
   return (n * (n + 1)) / 2;
 }
 ```
+
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
 
 Which is better? First you have to say what better means. Faster? Less memory? More readable?
 
@@ -73,6 +81,10 @@ function addUpTo(n) {
 }
 ```
 
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
+
 It's three when `n` is 10. It's still three when `n` is a million.
 
 The loop is different:
@@ -86,6 +98,10 @@ function addUpTo(n) {
   return total;
 }
 ```
+
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
 
 Counting every operation gets hard, and people will argue about whether `i++` is one or two. It doesn't matter. We're looking at the trend: when `n` grows, the work in the loop grows with it, and the work in the formula doesn't.
 
