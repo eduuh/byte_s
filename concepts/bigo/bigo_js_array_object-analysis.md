@@ -19,6 +19,11 @@ let instructor = {
 };
 ```
 
+<!-- run
+console.log(instructor.firstName);
+console.log(Object.keys(instructor));
+-->
+
 | Operation | Big O |
 | --------- | ----- |
 | Insertion | O(1)  |

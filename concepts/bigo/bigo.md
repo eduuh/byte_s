@@ -130,6 +130,17 @@ void swap(int *x, int *y) {
 }
 ```
 
+<!-- run
+#include <stdio.h>
+{{code}}
+int main() {
+  int x = 1, y = 2;
+  printf("before: x = %d, y = %d\n", x, y);
+  swap(&x, &y);
+  printf("after:  x = %d, y = %d\n", x, y);
+}
+-->
+
 Two nested loops are O(n²):
 
 ```c

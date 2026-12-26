@@ -29,6 +29,10 @@ function addUpTo(n) {
 }
 ```
 
+<!-- run
+console.log('addUpTo(100) =', addUpTo(100));
+-->
+
 Make `n` as big as you like. We still only have two variables, `total` and `i`, so this is O(1) space.
 
 It's O(n) time, though. The two are counted separately, and one doesn't predict the other.
@@ -44,6 +48,10 @@ function double(numbers) {
   return result;
 }
 ```
+
+<!-- run
+console.log('double([1, 2, 3]) =', double([1, 2, 3]));
+-->
 
 Every number that goes in puts one more in `result`. That's O(n) space.
 
