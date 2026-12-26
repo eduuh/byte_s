@@ -8,6 +8,7 @@ aliases: []
 tags: []
 area: ""
 project: ""
+published: false
 ---
 
 Before any data structure, you need to know where a C program puts things. A variable can live in three places, and the difference is mostly about when it goes away.

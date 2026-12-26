@@ -3,6 +3,7 @@ title: Browser snippets
 summary: Small scripts you save in the browser's Sources tab and run on any page.
 image: /images/covers/concepts-browser-dev-snippets.webp
 imageLight: /images/covers/concepts-browser-dev-snippets.light.webp
+published: false
 ---
 
 Paste a script into the browser console and it's gone when you need it again. A snippet stays.
