@@ -20,24 +20,15 @@ address of a[i] = address of a[0] + i * sizeof(element)
 
 So `a[5]` costs the same as `a[5000]`. No walking.
 
-```js
-const a = [2, 4, 6, 8];
-
-console.log(a[2]);     // 6
-console.log(a.length); // 4
-```
-
-<!-- run -->
-
-```cpp
+```c
 int a[4] = {2, 4, 6, 8};
 
-std::cout << a[2] << "\n";                     // 6
-std::cout << sizeof(a) / sizeof(a[0]) << "\n"; // 4
+printf("%d\n", a[2]);                      // 6
+printf("%zu\n", sizeof(a) / sizeof(a[0])); // 4
 ```
 
 <!-- run
-#include <iostream>
+#include <stdio.h>
 int main() {
 {{code}}
 }
@@ -47,6 +38,15 @@ int main() {
 6
 4
 -->
+
+```js
+const a = [2, 4, 6, 8];
+
+console.log(a[2]);     // 6
+console.log(a.length); // 4
+```
+
+<!-- run -->
 
 ```cs
 int[] a = { 2, 4, 6, 8 };
@@ -76,9 +76,13 @@ Yes. A JavaScript array grows when you push to it, and you never say how big it 
 
 <!-- /only -->
 
-<!-- only cpp -->
+<!-- only c -->
 
-Not a plain one. The size is fixed when you declare it. You can change the elements, but you can't add a fifth one to `a`. For that I'd use `std::vector`.
+No. The size is fixed when you declare it. You can change the elements, but you can't add a fifth one to `a`.
+
+What you can do is declare more room than you need and count how much of it you've used. That's the version below. The array has 6 slots, and `size` says how many are real.
+
+When you can't guess the room up front, ask for the block with `malloc` and get a bigger one with `realloc`. It might move the whole block to a new address, and you have to `free` it when you're done.
 
 <!-- /only -->
 
@@ -87,6 +91,33 @@ Not a plain one. The size is fixed when you declare it. You can change the eleme
 Not a plain one. The size is fixed when you create it. You can change the elements, but you can't add a fifth one to `a`. For that I'd use `List<T>`.
 
 <!-- /only -->
+
+```c
+int list[6] = {2, 4, 6, 8};
+int size = 4;
+
+list[size] = 10; // at the end
+size++;
+
+for (int i = size; i > 0; i--) { // at the start
+  list[i] = list[i - 1];
+}
+list[0] = 0;
+size++;
+```
+
+<!-- run
+#include <stdio.h>
+int main() {
+{{code}}
+for (int i = 0; i < size; i++) printf("%d ", list[i]);
+printf("\n");
+}
+-->
+
+<!-- output
+0 2 4 6 8 10
+-->
 
 ```js
 const list = [2, 4, 6, 8];
@@ -97,27 +128,6 @@ list.unshift(0); // at the start
 
 <!-- run
 console.log(list.join(' '));
--->
-
-```cpp
-std::vector<int> list = {2, 4, 6, 8};
-
-list.push_back(10);           // at the end
-list.insert(list.begin(), 0); // at the start
-```
-
-<!-- run
-#include <iostream>
-#include <vector>
-int main() {
-{{code}}
-for (int x : list) std::cout << x << " ";
-std::cout << "\n";
-}
--->
-
-<!-- output
-0 2 4 6 8 10
 -->
 
 ```cs
@@ -135,27 +145,41 @@ Console.WriteLine(string.Join(" ", list));
 0 2 4 6 8 10
 -->
 
-You get `0 2 4 6 8 10`. The two lines don't cost the same.
+You get `0 2 4 6 8 10`. The two inserts don't cost the same.
+
+<!-- only c -->
+
+C makes you write the difference out. The end is one assignment. The start is a loop that moves every element one slot over, last one first. Start from the front instead and you copy the 2 over everything.
+
+<!-- /only -->
 
 ## What each operation costs
 
 Arrays are ordered, and the order comes at a cost for some of the operations.
 
-| Operation           | JavaScript         | C++ `std::vector`  | C# `List<T>`         | Big O      |
-| ------------------- | ------------------ | ------------------ | -------------------- | ---------- |
-| Access by index     | `a[i]`             | `a[i]`             | `a[i]`               | O(1)       |
-| Insert at the end   | `push`             | `push_back`        | `Add`                | O(1)       |
-| Remove at the end   | `pop`              | `pop_back`         | `RemoveAt(Count - 1)` | O(1)       |
-| Insert at the start | `unshift`          | `insert(begin(), x)` | `Insert(0, x)`     | O(n)       |
-| Remove at the start | `shift`            | `erase(begin())`   | `RemoveAt(0)`        | O(n)       |
-| Search              | `indexOf`          | `std::find`        | `IndexOf`            | O(n)       |
-| Sort                | `sort`             | `std::sort`        | `Sort`               | O(n log n) |
+| Operation           | C                    | JavaScript | C# `List<T>`          | Big O      |
+| ------------------- | -------------------- | ---------- | --------------------- | ---------- |
+| Access by index     | `a[i]`               | `a[i]`     | `a[i]`                | O(1)       |
+| Insert at the end   | `a[size++] = x`      | `push`     | `Add`                 | O(1)       |
+| Remove at the end   | `size--`             | `pop`      | `RemoveAt(Count - 1)` | O(1)       |
+| Insert at the start | a loop, or `memmove` | `unshift`  | `Insert(0, x)`        | O(n)       |
+| Remove at the start | a loop, or `memmove` | `shift`    | `RemoveAt(0)`         | O(n)       |
+| Search              | a loop               | `indexOf`  | `IndexOf`             | O(n)       |
+| Sort                | `qsort`              | `sort`     | `Sort`                | O(n log n) |
 
 The start is the expensive end. Put something at index 0 and every other element needs a new index, whether the array holds ten things or ten million.
 
 `sort` is the one to remember. It costs more than anything else in the table.
 
-<!-- only cpp cs -->
+<!-- only c -->
+
+The O(1) at the end assumes there's a free slot. When there isn't, `realloc` may have to copy everything to a bigger block, so that one insert is O(n). Double the room each time and it averages out to O(1). Grow it by one slot each time and every insert can cost you a copy.
+
+The C standard doesn't say how fast `qsort` has to be. O(n log n) is what I'd expect from it, and nobody promised it.
+
+<!-- /only -->
+
+<!-- only cs -->
 
 The O(1) at the end is an average. When the spare room runs out, the list moves to a bigger block and copies everything across, so that one insert is O(n).
 
@@ -179,11 +203,13 @@ These are the textbook costs. A JavaScript engine can do better in some cases, a
 
 <!-- /only -->
 
-<!-- only cpp -->
+<!-- only c -->
 
-C++ doesn't check the index. `a[4]` compiles, and it reads memory that isn't yours.
+C doesn't check the index. `a[4]` compiles, and it reads memory that isn't yours.
 
-A string literal carries one extra character. `char name[] = "Edwin"` has 6 elements, not 5, because C++ adds a null terminator, `'\0'`, at the end. Build the array one character at a time and you have to add it yourself.
+`sizeof(a) / sizeof(a[0])` only works where you declared `a`. Pass the array to a function and what arrives is a pointer to the first element. On a 64-bit machine the pointer is 8 bytes and an `int` is 4, so the same sum gives you 2. It doesn't matter how long the array is. Pass the length along with it.
+
+A string literal carries one extra character. `char name[] = "Edwin"` has 6 elements, not 5, because C adds a null terminator, `'\0'`, at the end. Build the array one character at a time and you have to add it yourself.
 
 <!-- /only -->
 

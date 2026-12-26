@@ -3,6 +3,7 @@ title: Big O and time complexity
 summary: Big O is fuzzy counting made formal. What the common curves look like, and the rules I use to simplify them.
 image: /images/covers/concepts-bigo-bigo-notation-timecomplexity.webp
 imageLight: /images/covers/concepts-bigo-bigo-notation-timecomplexity.light.webp
+published: false
 ---
 
 Previous: [Big O, the idea](./bigO_introduction.md)
