@@ -120,6 +120,22 @@ From best to worst:
 
 Swapping two numbers is O(1):
 
+```js
+function swap(pair) {
+  const temp = pair[0]; // 1
+  pair[0] = pair[1];    // 1
+  pair[1] = temp;       // 1
+  // f(n) = 3, drop the constant, O(1)
+}
+```
+
+<!-- run
+const pair = [1, 2];
+console.log('before:', pair);
+swap(pair);
+console.log('after: ', pair);
+-->
+
 ```c
 void swap(int *x, int *y) {
   int temp;
@@ -145,6 +161,34 @@ int main() {
 before: x = 1, y = 2
 after:  x = 2, y = 1
 -->
+
+```cs
+void swap(ref int x, ref int y) {
+  int temp;
+  temp = x; // 1
+  x = y;    // 1
+  y = temp; // 1
+  // f(n) = 3, drop the constant, O(1)
+}
+```
+
+<!-- run
+int x = 1, y = 2;
+Console.WriteLine($"before: x = {x}, y = {y}");
+swap(ref x, ref y);
+Console.WriteLine($"after:  x = {x}, y = {y}");
+-->
+
+<!-- output
+before: x = 1, y = 2
+after:  x = 2, y = 1
+-->
+
+<!-- only js -->
+
+A JavaScript function gets copies of your numbers, so it can't swap two variables for you. This one swaps two slots of an array.
+
+<!-- /only -->
 
 Two nested loops are O(n²):
 

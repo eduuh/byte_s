@@ -37,6 +37,20 @@ function addUpTo(n) {
 console.log('addUpTo(100) =', addUpTo(100));
 -->
 
+```cs
+long addUpTo(long n) {
+  return n * (n + 1) / 2; // 1 multiplication, 1 addition, 1 division
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
+-->
+
 Three operations, whatever `n` is.
 
 ## O(n)
@@ -53,6 +67,24 @@ function addUpTo(n) {
 
 <!-- run
 console.log('addUpTo(100) =', addUpTo(100));
+-->
+
+```cs
+long addUpTo(long n) {
+  long total = 0;
+  for (long i = 1; i <= n; i++) {
+    total += i;
+  }
+  return total;
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
 -->
 
 Two loops, one after the other, are also O(n):
@@ -75,6 +107,36 @@ function countUpAndDown(n) {
 countUpAndDown(5);
 -->
 
+```cs
+void countUpAndDown(int n) {
+  // Count up from 1 to n
+  for (int i = 1; i <= n; i++) {
+    Console.WriteLine(i);
+  }
+
+  // Count down from n - 1 to 1
+  for (int i = n - 1; i >= 1; i--) {
+    Console.WriteLine(i);
+  }
+}
+```
+
+<!-- run
+countUpAndDown(5);
+-->
+
+<!-- output
+1
+2
+3
+4
+5
+4
+3
+2
+1
+-->
+
 That's about 2n steps, and the 2 gets dropped.
 
 ## O(n²)
@@ -93,6 +155,32 @@ function printAllPairs(n) {
 
 <!-- run
 printAllPairs(3);
+-->
+
+```cs
+void printAllPairs(int n) {
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      Console.WriteLine($"({i}, {j})");
+    }
+  }
+}
+```
+
+<!-- run
+printAllPairs(3);
+-->
+
+<!-- output
+(0, 0)
+(0, 1)
+(0, 2)
+(1, 0)
+(1, 1)
+(1, 2)
+(2, 0)
+(2, 1)
+(2, 2)
 -->
 
 ## Simplifying
@@ -135,6 +223,35 @@ console.log('n = 3');
 logAtMost5(3);
 console.log('n = 1000');
 logAtMost5(1000);
+-->
+
+```cs
+void logAtMost5(int n) {
+  int limit = Math.Min(n, 5);
+  for (int i = 1; i <= limit; i++) {
+    Console.WriteLine(i);
+  }
+}
+```
+
+<!-- run
+Console.WriteLine("n = 3");
+logAtMost5(3);
+Console.WriteLine("n = 1000");
+logAtMost5(1000);
+-->
+
+<!-- output
+n = 3
+1
+2
+3
+n = 1000
+1
+2
+3
+4
+5
 -->
 
 It's O(1). The loop never runs more than five times. Always ask what happens when `n` gets bigger, and here the answer is nothing.
