@@ -41,20 +41,20 @@ A program divides that segment into sections: code, stack and heap.
 
 ```js
 function fun2() {
-    let x;
-    let y;
+    let x = 5;
+    let y = 6;
 }
 
 function fun() {
-    let x;
-    let y;
+    let x = 3;
+    let y = 4;
 
     fun2();
 }
 
 function main() {
-    let x;
-    let y;
+    let x = 1;
+    let y = 2;
 
     fun();
 }
@@ -62,22 +62,24 @@ function main() {
 main();
 ```
 
+<!-- debug -->
+
 ```c
 void fun2() {
-    int x;
-    int y;
+    int x = 5;
+    int y = 6;
 }
 
 void fun() {
-    int x;
-    int y;
+    int x = 3;
+    int y = 4;
 
     fun2();
 }
 
 int main() {
-    int x;   // 2 bytes
-    float y; // 4 bytes
+    int x = 1;   // 2 bytes
+    float y = 2; // 4 bytes
 
     fun();
     return 0;
@@ -86,20 +88,20 @@ int main() {
 
 ```cs
 void fun2() {
-    int x;
-    int y;
+    int x = 5;
+    int y = 6;
 }
 
 void fun() {
-    int x;
-    int y;
+    int x = 3;
+    int y = 4;
 
     fun2();
 }
 
 void main() {
-    int x;
-    float y;
+    int x = 1;
+    float y = 2;
 
     fun();
 }
