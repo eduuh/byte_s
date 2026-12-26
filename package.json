@@ -1,9 +1,9 @@
 {
   "type": "module",
   "devDependencies": {
-    "@babel/core": "^7.29.6",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-typescript": "^7.27.1",
+    "@babel/core": "^8.0.0",
+    "@babel/preset-env": "^8.0.0",
+    "@babel/preset-typescript": "^8.0.0",
     "@jest/globals": "^30.0.0",
     "babel-jest": "^30.0.0",
     "jest": "^30.0.0",
