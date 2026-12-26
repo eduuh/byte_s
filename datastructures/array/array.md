@@ -43,6 +43,11 @@ int main() {
 }
 -->
 
+<!-- output
+6
+4
+-->
+
 ```cs
 int[] a = { 2, 4, 6, 8 };
 
@@ -51,6 +56,11 @@ Console.WriteLine(a.Length); // 4
 ```
 
 <!-- run -->
+
+<!-- output
+6
+4
+-->
 
 <!-- only js -->
 
@@ -106,6 +116,10 @@ std::cout << "\n";
 }
 -->
 
+<!-- output
+0 2 4 6 8 10
+-->
+
 ```cs
 var list = new List<int> { 2, 4, 6, 8 };
 
@@ -115,6 +129,10 @@ list.Insert(0, 0); // at the start
 
 <!-- run
 Console.WriteLine(string.Join(" ", list));
+-->
+
+<!-- output
+0 2 4 6 8 10
 -->
 
 You get `0 2 4 6 8 10`. The two lines don't cost the same.
