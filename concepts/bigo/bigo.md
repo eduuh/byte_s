@@ -141,6 +141,11 @@ int main() {
 }
 -->
 
+<!-- output
+before: x = 1, y = 2
+after:  x = 2, y = 1
+-->
+
 Two nested loops are O(n²):
 
 ```c

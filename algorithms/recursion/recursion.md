@@ -31,6 +31,10 @@ int main() {
 }
 -->
 
+<!-- output
+3 2 1
+-->
+
 `fun(3)` prints `3 2 1`. The base condition is `n > 0`. When `n` gets to 0 the `if` fails, nothing else is called, and it all unwinds.
 
 The `n - 1` matters as much as the `if`. Each call has to move closer to the base condition.
