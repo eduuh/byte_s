@@ -37,6 +37,31 @@ A program divides that segment into sections: code, stack and heap.
 
 ## What the stack does
 
+<!-- tabs -->
+
+```js
+function fun2() {
+    let x;
+    let y;
+}
+
+function fun() {
+    let x;
+    let y;
+
+    fun2();
+}
+
+function main() {
+    let x;
+    let y;
+
+    fun();
+}
+
+main();
+```
+
 ```c
 void fun2() {
     int x;
@@ -59,6 +84,29 @@ int main() {
 }
 ```
 
+```cs
+void fun2() {
+    int x;
+    int y;
+}
+
+void fun() {
+    int x;
+    int y;
+
+    fun2();
+}
+
+void main() {
+    int x;
+    float y;
+
+    fun();
+}
+
+main();
+```
+
 The code goes into the code section and the CPU starts executing it. Then the stack goes to work:
 
 1. `main` gets a stack frame, with its `x` and `y` inside.
@@ -69,7 +117,25 @@ The code goes into the code section and the CPU starts executing it. Then the st
 
 There are three variables called `x` here, and they never collide. Each one lives in its own frame. The compiler works out how big each frame is.
 
-The heap doesn't clean up after itself like that. You get to it through a pointer, and nothing comes off until you say so.
+<!-- only js -->
+
+JavaScript doesn't show you any of this. The engine decides where each `x` is kept. The calls still stack up in the same order.
+
+<!-- /only -->
+
+The heap doesn't clean up after itself like that.
+
+<!-- only cpp -->
+
+You get to it through a pointer, and nothing comes off until you say so.
+
+<!-- /only -->
+
+<!-- only js cs -->
+
+You get to it through a reference. A garbage collector comes by later and frees what your program can't reach any more.
+
+<!-- /only -->
 
 ## Physical and logical data structures
 
