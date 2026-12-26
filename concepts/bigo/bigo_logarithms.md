@@ -25,7 +25,7 @@ For code, I find it easier to think in divisions. The logarithm of a number is r
 
 Take 8 and keep halving. 8, 4, 2, 1. Three divisions, so `log₂(8)` is 3.
 
-## In JavaScript
+## In code
 
 ```js
 console.log(Math.log2(8)); // 3
@@ -35,7 +35,21 @@ console.log(Math.log(1)); // 0, the natural log
 
 <!-- run -->
 
-Watch the last one. `Math.log` is base _e_, about 2.718, not base 10.
+```cs
+Console.WriteLine(Math.Log2(8)); // 3
+Console.WriteLine(Math.Log10(1000)); // 3
+Console.WriteLine(Math.Log(1)); // 0, the natural log
+```
+
+<!-- run -->
+
+<!-- output
+3
+3
+0
+-->
+
+Watch the last one. It uses base _e_, about 2.718, not base 10.
 
 In Big O you'll see a bare `log n` with no base. Changing the base only multiplies the result by a constant, and we drop constants.
 

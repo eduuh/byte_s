@@ -33,6 +33,24 @@ function addUpTo(n) {
 console.log('addUpTo(100) =', addUpTo(100));
 -->
 
+```cs
+long addUpTo(long n) {
+  long total = 0; // first variable
+  for (long i = 1; i <= n; i++) { // second variable
+    total += i;
+  }
+  return total;
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
+-->
+
 Make `n` as big as you like. We still only have two variables, `total` and `i`, so this is O(1) space.
 
 It's O(n) time, though. The two are counted separately, and one doesn't predict the other.
@@ -51,6 +69,24 @@ function double(numbers) {
 
 <!-- run
 console.log('double([1, 2, 3]) =', double([1, 2, 3]));
+-->
+
+```cs
+List<int> doubleAll(int[] numbers) {
+  var result = new List<int>();
+  foreach (int number in numbers) {
+    result.Add(number * 2);
+  }
+  return result;
+}
+```
+
+<!-- run
+Console.WriteLine($"doubleAll([1, 2, 3]) = [{string.Join(", ", doubleAll([1, 2, 3]))}]");
+-->
+
+<!-- output
+doubleAll([1, 2, 3]) = [2, 4, 6]
 -->
 
 Every number that goes in puts one more in `result`. That's O(n) space.

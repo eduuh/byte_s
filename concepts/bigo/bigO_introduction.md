@@ -43,6 +43,24 @@ function addUpTo(n) {
 console.log('addUpTo(100) =', addUpTo(100));
 -->
 
+```cs
+long addUpTo(long n) {
+  long total = 0; // accumulator
+  for (long i = 1; i <= n; i++) {
+    total += i;
+  }
+  return total;
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
+-->
+
 Solution 2 uses the formula:
 
 ```js
@@ -53,6 +71,20 @@ function addUpTo(n) {
 
 <!-- run
 console.log('addUpTo(100) =', addUpTo(100));
+-->
+
+```cs
+long addUpTo(long n) {
+  return n * (n + 1) / 2;
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
 -->
 
 Which is better? First you have to say what better means. Faster? Less memory? More readable?
@@ -85,6 +117,20 @@ function addUpTo(n) {
 console.log('addUpTo(100) =', addUpTo(100));
 -->
 
+```cs
+long addUpTo(long n) {
+  return n * (n + 1) / 2; // 1 multiplication, 1 addition, 1 division
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
+-->
+
 It's three when `n` is 10. It's still three when `n` is a million.
 
 The loop is different:
@@ -101,6 +147,24 @@ function addUpTo(n) {
 
 <!-- run
 console.log('addUpTo(100) =', addUpTo(100));
+-->
+
+```cs
+long addUpTo(long n) {
+  long total = 0; // 1 assignment
+  for (long i = 1; i <= n; i++) { // 1 assignment, n + 1 comparisons, n increments
+    total += i; // n additions, n assignments
+  }
+  return total;
+}
+```
+
+<!-- run
+Console.WriteLine($"addUpTo(100) = {addUpTo(100)}");
+-->
+
+<!-- output
+addUpTo(100) = 5050
 -->
 
 Counting every operation gets hard, and people will argue about whether `i++` is one or two. It doesn't matter. We're looking at the trend: when `n` grows, the work in the loop grows with it, and the work in the formula doesn't.
