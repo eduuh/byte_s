@@ -14,24 +14,58 @@ A recursive function is a function that calls itself. The part that's easy to ge
 
 Every recursion needs a base condition. That's the check that ends it. Leave it out and the function keeps calling itself until the stack runs out of room and the program crashes.
 
-```c
-#include <stdio.h>
+```js
+function fun(n) {
+  if (n > 0) {
+    console.log(n);
+    fun(n - 1);
+  }
+}
+```
 
+<!-- run
+fun(3);
+-->
+
+```c
 void fun(int n) {
   if (n > 0) {
     printf("%d ", n);
     fun(n - 1);
   }
 }
+```
 
+<!-- run
+#include <stdio.h>
+{{code}}
 int main() {
-  int x = 3;
-  fun(x);
-  return 0;
+  fun(3);
+}
+-->
+
+<!-- output
+3 2 1
+-->
+
+```cs
+void fun(int n) {
+  if (n > 0) {
+    Console.Write($"{n} ");
+    fun(n - 1);
+  }
 }
 ```
 
-It prints `3 2 1`. The base condition is `n > 0`. When `n` gets to 0 the `if` fails, nothing else is called, and it all unwinds.
+<!-- run
+fun(3);
+-->
+
+<!-- output
+3 2 1
+-->
+
+`fun(3)` prints 3, then 2, then 1. The base condition is `n > 0`. When `n` gets to 0 the `if` fails, nothing else is called, and it all unwinds.
 
 The `n - 1` matters as much as the `if`. Each call has to move closer to the base condition.
 
@@ -52,7 +86,7 @@ fun(3)
 
 Read it top to bottom and you get the output in order.
 
-Now move the `printf` below `fun(n - 1)`. Each call has to wait for the one under it before it prints, so the same tree gives you `1 2 3`. Try that one on paper.
+Now move the line that prints below `fun(n - 1)`. Each call has to wait for the one under it before it prints, so the same tree gives you 1, then 2, then 3. Try that one on paper, then press Edit and check.
 
 ## What it does to the stack
 

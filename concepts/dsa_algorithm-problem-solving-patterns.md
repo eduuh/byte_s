@@ -91,6 +91,10 @@ function charCount(str) {
 }
 ```
 
+<!-- run
+console.log(charCount('Edwin'));
+-->
+
 That works, and it's wrong. `"Edwin"` comes back with a capital `E`. Now the difficulty goes back in:
 
 ```js
@@ -104,6 +108,11 @@ function charCount(str) {
   return result;
 }
 ```
+
+<!-- run
+console.log(charCount('Edwin'));
+console.log(charCount('My phone number is 18877'));
+-->
 
 ## 5. Look back and refactor
 
