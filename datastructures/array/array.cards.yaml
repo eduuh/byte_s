@@ -42,22 +42,20 @@ cards:
     line: 3
     fix: '  for (int i = 0; i < n; i++) {'
     explain: The last index is n - 1, so the loop has to stop before n.
-  - id: sizeof-decay
+  - id: sizeof-bytes
     type: find-bug
     language: c
-    prompt: length prints 2 (or 1), not 4, on a 64-bit machine. Which line is wrong?
+    prompt: This prints the four numbers, then garbage. Which line is wrong?
     code: |
-      int length(int a[]) {
-        return sizeof(a) / sizeof(a[0]);
-      }
-
       int main(void) {
         int a[4] = {2, 4, 6, 8};
-        printf("%d\n", length(a));
+        for (int i = 0; i < sizeof(a); i++) {
+          printf("%d\n", a[i]);
+        }
       }
-    line: 2
-    fix: '  /* pass n in: inside the function a is a pointer, and sizeof(a) is the pointer size */'
-    explain: An array parameter decays to a pointer, so sizeof gives the pointer's size. Pass the length in as a second argument.
+    line: 3
+    fix: '  for (int i = 0; i < sizeof(a) / sizeof(a[0]); i++) {'
+    explain: sizeof(a) is the array's size in bytes (16 with 4-byte ints), not its length, so the loop runs past the end.
   - id: shift-left
     type: fix-bug
     language: javascript
