@@ -175,6 +175,40 @@ The start is the expensive end. Put something at index 0 and every other element
 
 The O(1) at the end assumes there's a free slot. When there isn't, `realloc` may have to copy everything to a bigger block, so that one insert is O(n). Double the room each time and it averages out to O(1). Grow it by one slot each time and every insert can cost you a copy.
 
+```c
+int size = 4;
+int room = 4;
+int *list = (int *)malloc(room * sizeof(int));
+for (int i = 0; i < size; i++) {
+  list[i] = 2 * i + 2;
+}
+int *other = (int *)malloc(sizeof(int)); // right after list
+
+if (size == room) { // full
+  room = room * 2;
+  list = (int *)realloc(list, room * sizeof(int));
+}
+list[size] = 10;
+size++;
+```
+
+<!-- run
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+{{code}}
+for (int i = 0; i < size; i++) printf("%d ", list[i]);
+printf("\n");
+free(list);
+}
+-->
+
+<!-- output
+2 4 6 8 10
+-->
+
+Step through it and watch the address of `list`. `other` sits right behind it, so there's no room to grow and `realloc` copies all four values to a new block. Delete the `other` line and run it again. Now `list` can stay where it is and nothing gets copied. You don't get to pick, so always keep the pointer that `realloc` returns.
+
 The C standard doesn't say how fast `qsort` has to be. O(n log n) is what I'd expect from it, and nobody promised it.
 
 <!-- /only -->
