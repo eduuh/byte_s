@@ -86,3 +86,42 @@ cards:
       - { args: [[2, 4, 6, 8]], expected: [4, 6, 8] }
       - { args: [[7]], expected: [] }
       - { args: [[1, 2]], expected: [2] }
+  - id: insert-front-cpp
+    type: fix-bug
+    language: cpp
+    prompt: >-
+      insertFront should put x at index 0 by growing the array one slot and
+      moving every element one slot right.
+    code: |
+      class Solution {
+      public:
+        vector<int> insertFront(vector<int> a, int x) {
+          a.push_back(0);
+          for (int i = 1; i < (int)a.size(); i++) {
+            a[i] = a[i - 1];
+          }
+          a[0] = x;
+          return a;
+        }
+      };
+    fix: |
+      class Solution {
+      public:
+        vector<int> insertFront(vector<int> a, int x) {
+          a.push_back(0);
+          for (int i = (int)a.size() - 1; i > 0; i--) {
+            a[i] = a[i - 1];
+          }
+          a[0] = x;
+          return a;
+        }
+      };
+    functionName: insertFront
+    params:
+      - { name: a, type: 'int[]' }
+      - { name: x, type: int }
+    returns: 'int[]'
+    tests:
+      - { args: [[2, 4, 6], 1], expected: [1, 2, 4, 6] }
+      - { args: [[], 5], expected: [5] }
+      - { args: [[9], 3], expected: [3, 9] }
